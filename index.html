@@ -27,10 +27,10 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 
 <style>
 header{position:sticky;top:0;z-index:20;background:#ffffff;border-bottom:1px solid #e6ebf2}
-header .wrap{display:flex;align-items:center;gap:16px;min-height:68px;max-width:1160px}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:76px;max-width:1160px}
 .logo{display:flex;align-items:center;text-decoration:none}
-.logo img{height:52px;width:auto;display:block}
-.hnav{display:flex;gap:4px;margin-inline-start:24px}
+.logo img{height:60px;width:auto;display:block}
+.hnav{display:flex;gap:6px;margin-inline-start:56px;align-self:flex-end;margin-bottom:12px}
 .hnav a{color:#33415a;text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:8px}
 .hnav a:hover{color:#0f2340;background:#f1f4f8}
 .hcta{margin-inline-start:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 18px;border-radius:10px;background:#0f2340;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
@@ -39,7 +39,7 @@ header .wrap{display:flex;align-items:center;gap:16px;min-height:68px;max-width:
 @media(max-width:820px){.hnav{display:none}.logo img{height:44px}.hcta{padding:8px 12px;font-size:14px}}
 
 .hero{position:relative;overflow:hidden;background:#0f2340;color:#fff;padding:56px 0 48px}
-.hero .wing{position:absolute;inset-inline-start:auto;left:-60px;top:-40px;width:560px;height:auto;opacity:.95;pointer-events:none}
+.hero .wm{position:absolute;left:5%;top:50%;transform:translateY(-50%);width:min(430px,36vw);height:auto;opacity:.17;pointer-events:none}
 .hero .wrap{position:relative;max-width:1160px}
 .kick{display:inline-flex;align-items:center;gap:10px;color:#e6c56f;font-weight:700;font-size:15px;letter-spacing:.2px}
 .kick::before{content:"";width:28px;height:2px;background:#c9a24a}
@@ -57,7 +57,7 @@ header .wrap{display:flex;align-items:center;gap:16px;min-height:68px;max-width:
 .trustbar ul{max-width:1160px;margin:0 auto;padding:14px clamp(14px,4vw,32px);list-style:none;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
 .trustbar li{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#0f2340}
 .trustbar svg{width:20px;height:20px;color:#b08a33;flex:none}
-@media(max-width:600px){.hero{padding:30px 0 30px}.hero .wing{width:300px;left:-150px;top:-20px;opacity:.35}.qs button{min-height:84px;font-size:13px;padding:10px 4px}.trustbar ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.trustbar li{font-size:13.5px}}
+@media(max-width:600px){.hero{padding:30px 0 30px}.hero .wm{width:230px;left:-30px;top:18px;transform:none;opacity:.08}.qs button{min-height:84px;font-size:13px;padding:10px 4px}.trustbar ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.trustbar li{font-size:13.5px}}
 </style>
 <header>
   <div class="wrap">
@@ -67,15 +67,7 @@ header .wrap{display:flex;align-items:center;gap:16px;min-height:68px;max-width:
   </div>
 </header>
 <section class="hero">
-  <svg class="wing" viewBox="0 0 560 520" aria-hidden="true">
-    <defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9cd7c"/><stop offset=".5" stop-color="#b8913a"/><stop offset="1" stop-color="#7d5f1c"/></linearGradient>
-    <linearGradient id="wn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f4577"/><stop offset="1" stop-color="#132c4f"/></linearGradient></defs>
-    <circle cx="230" cy="270" r="200" fill="none" stroke="url(#wg)" stroke-width="10" opacity=".35"/>
-    <path d="M520 20 C430 40 330 110 280 200 C340 150 430 110 520 20Z" fill="url(#wg)" opacity=".55"/>
-    <path d="M500 70 C410 110 320 190 260 300 C330 230 420 160 500 70Z" fill="url(#wn)"/>
-    <path d="M470 150 C390 190 310 270 250 390 C320 310 400 230 470 150Z" fill="url(#wn)" opacity=".85"/>
-    <path d="M430 240 C370 280 310 340 270 440 C320 370 380 300 430 240Z" fill="url(#wn)" opacity=".7"/>
-  </svg>
+  <img class="wm" src="watermark.png" alt="" aria-hidden="true">
   <div class="wrap">
     <div class="kick">تيسير للخدمات العامة · إندونيسيا</div>
     <h1>نُسهّل عليك..<br><span>ونختصر لك الطريق</span></h1>
