@@ -452,7 +452,7 @@ function ask(q){
  q=q.trim();if(!q)return;C.log.push({t:q});
  if(q==='تحدث مع موظف')C.log.push({b:1,t:'أكيد، اضغط الزر وسيرد عليك أحد فريق تيسير على واتساب.',wa:'السلام عليكم، أريد التحدث مع موظف من تيسير.'});
  else{const hit=KB.find(([ks])=>ks.some(k=>q.includes(k)));
-  C.log.push(hit?{b:1,t:hit[1]}:{b:1,t:'سؤال جميل، سيجيبك أحد فريق تيسير مباشرة. اضغط الزر لإرسال سؤالك على واتساب.',wa:'السلام عليكم، عندي سؤال: '+q});}
+  C.log.push(hit?{b:1,t:hit[1]}:{b:1,t:'شكرًا لتواصلك مع تيسير، سيجيبك أحد فريقنا مباشرة. اضغط الزر لإرسال سؤالك على واتساب.',wa:'السلام عليكم، عندي سؤال: '+q});}
  drawChat();
 }
 cb.addEventListener('click',()=>{C.open=!C.open;drawChat();if(C.open)document.getElementById('chatin').focus()});
