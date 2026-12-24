@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تيسير للحجوزات</title>
 <link rel="icon" href="icon.png">
-<meta name="claude:search" content="واجهة حجوزات عربية لشركة سياحة اسمها تيسير في إندونيسيا. يختار الزائر خدمة واحدة مثل الفندق أو الطيران أو السيارة أو التأشيرة ويعبئ تفاصيلها، أو يطلب رحلة كاملة بعدة خدمات، ثم يرسل الطلب من واتساب الخاص به. فيها نافذة محادثة تجيب عن الأسئلة الشائعة وتحوّل إلى موظف على واتساب. ألوان كحلي وذهبي، ونماذج بخطوات وأزرار اختيار كبيرة. تشبه نموذج حجز لوكالة سفر.">
+<meta name="claude:search" content="واجهة حجوزات عربية لشركة سياحة اسمها تيسير في إندونيسيا. يختار الزائر خدمة واحدة مثل الفندق أو الطيران أو السيارة أو التأشيرة ويعبئ تفاصيلها، أو يطلب رحلة كاملة بعدة خدمات، وفيها تأشيرة العمرة والمصانع والموردون، ثم يرسل الطلب من واتساب الخاص به. فيها نافذة محادثة تجيب عن الأسئلة الشائعة وتحوّل إلى موظف على واتساب. ألوان كحلي وذهبي، ونماذج بخطوات وأزرار اختيار كبيرة. تشبه نموذج حجز لوكالة سفر.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -123,6 +123,25 @@ main{margin-top:-84px;padding-bottom:56px;position:relative;z-index:2}
 @media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}.foot .btn{max-width:none}}
 </style>
 <main class="wrap"><div class="box" id="app" aria-live="polite"></div></main>
+<style>
+.how{max-width:960px;margin:0 auto 56px;padding-inline:clamp(14px,4vw,32px)}
+.how h2{font-size:clamp(22px,3vw,28px);font-weight:800;text-align:center;margin-bottom:18px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
+.steps b{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 10px;border-radius:50%;background:#0f2340;color:#e6c56f;font-size:20px;border:2px solid #c9a24a}
+.steps h3{font-size:18px;margin-bottom:4px}.steps p{margin:0;color:var(--mute);font-size:15px}
+.note{margin:16px 0 0;text-align:center;color:var(--mute);font-size:15px}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.steps div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;text-align:start;align-items:center}.steps b{margin:0;grid-row:span 2}}
+</style>
+<section class="how" aria-labelledby="how-t">
+  <h2 id="how-t">كيف نعمل؟</h2>
+  <div class="steps">
+    <div><b>1</b><h3>ترسل طلبك</h3><p>تختار الخدمة وتعبّئ التفاصيل في دقيقة.</p></div>
+    <div><b>2</b><h3>نرسل لك العرض</h3><p>نتواصل معك على واتساب بالتفاصيل والسعر.</p></div>
+    <div><b>3</b><h3>تؤكد ونبدأ</h3><p>بعد موافقتك نبدأ الحجز ونتابع معك حتى النهاية.</p></div>
+  </div>
+  <p class="note">الطلب مجاني وغير ملزم، ولا نحجز أي شيء قبل موافقتك.</p>
+</section>
 
 <style>
 footer{background:#0f2340;color:#c8d3e3;border-top:5px solid #c9a24a;padding-block:30px}
@@ -180,7 +199,11 @@ const ic={
  visa:'<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/><circle cx="12" cy="10" r="0"/>',
  interp:'<path d="M4 5h10v8H8l-4 3zM14 9h6v8l-3-2h-3"/>',
  pickup:'<path d="M12 2v6M8 8h8l2 12H6zM10 12h4"/>',
- trip:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'
+ trip:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+ umrah:'<path d="M4 21V9l8-5 8 5v12M4 21h16M9 21v-5a3 3 0 0 1 6 0v5M4 12h16"/>',
+ supply:'<path d="M3 21V11l5 3V11l5 3V8l8 4v9zM3 21h18M7 17h2M12 17h2M17 17h2"/>',
+ activity:'<path d="M4 9V6h16v3a3 3 0 0 0 0 6v3H4v-3a3 3 0 0 0 0-6zM10 6v12"/>',
+ other:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'
 };
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
 const RT='ذهاب وعودة';
@@ -229,7 +252,7 @@ const SV=[
   {k:'days',l:'عدد الأيام',t:'cnt',v:3,min:1},
   {k:'ppl',l:'عدد الركاب',t:'cnt',v:4,min:1}
  ]},
- {id:'visa',n:'تأشيرة',d:'سياحية لإندونيسيا أو تأشيرة عبور',f:[
+ {id:'visa',n:'تأشيرة إندونيسيا',d:'سياحية لإندونيسيا أو تأشيرة عبور',f:[
   {k:'kind',l:'نوع التأشيرة',t:'ch',o:['سياحية لإندونيسيا','تأشيرة عبور (ترانزيت)'],v:'سياحية لإندونيسيا',w:1},
   {k:'via',l:'دولة العبور',t:'text',ph:'مثلًا: مصر، عُمان',r:1,if:o=>o.kind!=='سياحية لإندونيسيا'},
   {k:'nat',l:'الجنسية',t:'text',ph:'مثلًا: يمني',r:1},
@@ -250,8 +273,33 @@ const SV=[
   {k:'ppl',l:'عدد الأشخاص',t:'cnt',v:2,min:1},
   {k:'bags',l:'عدد الحقائب',t:'cnt',v:2},
   {k:'dest',l:'الوجهة بعد المطار',t:'text',ph:'اسم الفندق أو المنطقة',w:1}
+ ]},
+ {id:'umrah',n:'تأشيرة عمرة',d:'نجهّز طلب تأشيرة العمرة ونتابعه معك',x:1,f:[
+  {k:'nat',l:'الجنسية',t:'text',ph:'مثلًا: يمني',r:1},
+  {k:'res',l:'بلد الإقامة الحالي',t:'text',ph:'مثلًا: إندونيسيا',r:1},
+  {k:'date',l:'تاريخ السفر المتوقع',t:'date',r:1},
+  {k:'ppl',l:'عدد الأشخاص',t:'cnt',v:1,min:1},
+  {k:'need',l:'هل تحتاج معها',t:'mc',o:['تذاكر طيران','فندق في مكة','فندق في المدينة','مواصلات'],w:1}
+ ]},
+ {id:'supply',n:'مصانع وموردون',d:'نوصلك بمصانع وموردين في إندونيسيا',x:1,f:[
+  {k:'prod',l:'المنتج المطلوب',t:'text',ph:'مثلًا: ألواح MDF، أثاث، قهوة',r:1,w:1},
+  {k:'qty',l:'الكمية التقريبية',t:'text',ph:'مثلًا: حاوية 40 قدم'},
+  {k:'to',l:'بلد الشحن',t:'text',ph:'مثلًا: اليمن، السعودية'},
+  {k:'det',l:'تفاصيل إضافية',t:'ta',ph:'المواصفات، الجودة، الميزانية…',w:1}
+ ]},
+ {id:'activity',n:'أنشطة وفعاليات',d:'جولات، تذاكر، رحلات بحرية وغيرها',f:[
+  {k:'city',l:'المدينة',t:'text',ph:'مثلًا: بالي، بونشاك',r:1},
+  {k:'what',l:'النشاط المطلوب',t:'text',ph:'مثلًا: جولة جزر، حديقة سفاري، رافتنغ',r:1},
+  {k:'date',l:'التاريخ',t:'date',r:1},
+  {k:'ppl',l:'عدد الأشخاص',t:'cnt',v:2,min:1}
+ ]},
+ {id:'other',n:'أي خدمة أخرى',d:'اكتب ما تحتاجه ونرتّبه لك',x:1,f:[
+  {k:'what',l:'ماذا تحتاج؟',t:'ta',ph:'اكتب طلبك بالتفصيل',r:1,w:1},
+  {k:'city',l:'المدينة',t:'text'},
+  {k:'date',l:'التاريخ',t:'date'}
  ]}
 ];
+const ORD=['flight','hotel','stay','car','visa','umrah','interp','pickup','activity','supply','other'];SV.sort((x,y)=>ORD.indexOf(x.id)-ORD.indexOf(y.id));
 const TRIP={id:'trip',n:'رحلة كاملة',f:[
  {k:'type',l:'نوع الرحلة',t:'ch',o:['عائلة','أصدقاء','شهر عسل','رحلة عمل'],v:'عائلة',w:1},
  {k:'ad',l:'البالغون',t:'cnt',v:2,min:1},
@@ -259,7 +307,7 @@ const TRIP={id:'trip',n:'رحلة كاملة',f:[
  {k:'cities',l:'المدن',t:'mc',o:['بالي','جاكرتا','بونشاك','باندونغ','لومبوك','يوغياكارتا','اقترحوا لي'],r:1,w:1},
  {k:'arr',l:'تاريخ الوصول',t:'date',r:1},
  {k:'days',l:'عدد الأيام',t:'cnt',v:7,min:1},
- {k:'svcs',l:'الخدمات التي تحتاجها',t:'mc',o:SV.map(s=>s.n),r:1,w:1}
+ {k:'svcs',l:'الخدمات التي تحتاجها',t:'mc',o:SV.filter(s=>!s.x).map(s=>s.n),r:1,w:1}
 ]};
 const ME={id:'me',n:'بياناتك',f:[
  {k:'name',l:'الاسم',t:'text',r:1},
@@ -376,6 +424,8 @@ app.addEventListener('input',e=>{const {s,k}=e.target.dataset;if(!s)return;V(s)[
 
 // ---- chat ----
 const KB=[
+ [['عمرة','العمرة'],'نعم، نساعدك في تأشيرة العمرة، ويمكن نرتّب معها الطيران والفنادق في مكة والمدينة. اختر "تأشيرة عمرة" من الصفحة وعبّئ بياناتك.'],
+ [['مصنع','مصانع','مورد','موردين','بضاعة','شحن'],'نوصلك بمصانع وموردين في إندونيسيا. اختر "مصانع وموردون" واكتب المنتج والكمية.'],
  [['ملزم','الغاء','إلغاء'],'الطلب غير ملزم. نرسل لك العرض والسعر أولًا، ولا نحجز شيئًا قبل موافقتك.'],
  [['دفع','ادفع','تحويل'],'نتفق معك على طريقة الدفع بعد أن توافق على العرض، وكل التفاصيل تصلك مكتوبة.'],
  [['تأشير','فيزا','ترانزيت','عبور'],'نعم، نساعدك في تأشيرة إندونيسيا السياحية وتأشيرات العبور. اختر خدمة "تأشيرة" من الصفحة وأخبرنا بجنسيتك.'],
@@ -383,7 +433,7 @@ const KB=[
  [['مدينة','وين','أين','اقترح','انصح'],'بالي للشواطئ، وبونشاك للجبال والجو البارد، وباندونغ للتسوق، ولومبوك للهدوء. ولو حاب، اختر "اقترحوا لي" في الرحلة الكاملة ونرتّب لك برنامجًا.'],
  [['احجز','أحجز','حجز'],'تقدر تحجز من الصفحة مباشرة: اختر "رحلة كاملة" أو خدمة واحدة، عبّئ التفاصيل، ثم اضغط "تم، أرسل الطلب" ويصلنا طلبك على واتساب.']
 ];
-const QUICK=['كيف أحجز؟','هل الطلب ملزم؟','كيف يتم الدفع؟','هل تساعدون في التأشيرة؟','تحدث مع موظف'];
+const QUICK=['تأشيرة عمرة','كيف أحجز؟','هل الطلب ملزم؟','كيف يتم الدفع؟','هل تساعدون في التأشيرة؟','تحدث مع موظف'];
 const C={open:false,log:[{b:1,t:'السلام عليكم، أهلًا بك في تيسير\nكيف نقدر نساعدك؟ اختر سؤالًا أو اكتب سؤالك.'}]};
 const log=document.getElementById('log'),chat=document.getElementById('chat'),cb=document.getElementById('chatbtn');
 function drawChat(){
