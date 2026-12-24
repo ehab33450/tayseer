@@ -29,13 +29,13 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 header{position:sticky;top:0;z-index:20;background:light-dark(#ffffffe6,#0b1830e6);backdrop-filter:blur(10px);border-bottom:1px solid light-dark(#e3e9f1,#1f3150)}
 header .wrap{display:flex;align-items:center;gap:16px;min-height:72px;max-width:1120px}
 .logo{display:flex;align-items:center;text-decoration:none}
-.logo img{height:58px;width:auto;display:block}
+.logo img{height:60px;width:auto;display:block}
 .hdr-tag{font-size:14px;font-weight:700;color:var(--mute);letter-spacing:.3px}
 header .btn{margin-inline-start:auto;min-height:46px;padding:8px 18px;border-radius:30px}
 .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#5fa8e6 0%,#a9d2f5 34%,#dcecfb 62%,var(--soft) 100%);padding:34px 0 100px;text-align:center;color:#0f2340}
 .hero .sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero .wrap{position:relative;max-width:1120px}
-.hero .brand{width:min(270px,62vw);height:auto;display:block;margin:0 auto}
+.hero .brand{width:min(320px,74vw);filter:drop-shadow(0 10px 18px #0f234026);height:auto;display:block;margin:0 auto}
 .slogan{display:inline-flex;align-items:center;gap:12px;margin-top:6px;font-weight:800;font-size:clamp(17px,2.4vw,21px);color:#7c5c17}
 .slogan::before,.slogan::after{content:"";width:46px;height:2px;background:linear-gradient(90deg,#a8832d,#e6c56f)}
 .hero h1{font-size:clamp(36px,6.4vw,64px);font-weight:900;line-height:1.1;margin-top:14px;color:#0f2340;text-shadow:0 2px 0 #ffffff80}
@@ -45,11 +45,11 @@ header .btn{margin-inline-start:auto;min-height:46px;padding:8px 18px;border-rad
 .trust li{display:flex;align-items:center;gap:10px;background:#ffffffd9;border:1px solid #ffffff;border-radius:40px;padding:8px 16px 8px 18px;font-weight:700;font-size:16px;color:#0f2340;box-shadow:0 6px 18px #0f234014}
 .tchip{width:32px;height:32px;border-radius:50%;background:linear-gradient(145deg,#1d4274,#0b1a31);display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 1.5px #c9a24a}.tchip svg{width:17px;height:17px;color:#e6c56f}
 @media(max-width:700px){.hero .fly{display:none}}
-@media(max-width:600px){.hdr-tag{display:none}.hero{padding-bottom:96px}.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.trust li{font-size:13.5px;padding:6px 8px;gap:7px;justify-content:flex-start}}
+@media(max-width:600px){.slogan::before,.slogan::after{display:none}.slogan{font-size:16px}.hero h1{font-size:31px}.hero .lead2{font-size:16px}.hdr-tag{display:none}.hero{padding-bottom:96px}.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.trust li{font-size:13.5px;padding:6px 8px;gap:7px;justify-content:flex-start}}
 </style>
 <header>
   <div class="wrap">
-    <a class="logo" href="#" aria-label="تيسير للخدمات العامة"><img src="logo.png" alt="تيسير للخدمات العامة"></a>
+    <a class="logo" href="#" aria-label="تيسير للخدمات العامة"><img src="logo3d.png" alt="تيسير للخدمات العامة"></a>
     <span class="hdr-tag" dir="ltr">TRAVEL SIMPLER · LIVE BETTER</span>
     <a class="btn wa" href="https://wa.me/6282124574088" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19l1.3-3.6A8 8 0 1 1 9 18z"/></svg>واتساب</a>
   </div>
@@ -63,7 +63,7 @@ header .btn{margin-inline-start:auto;min-height:46px;padding:8px 18px;border-rad
     <path d="M372 168 l-30 8 -12 -6 -5 3 9 9 -18 5 -7 -4 -4 2 7 9 38 -9 z" fill="#0f2340" opacity=".85" transform="rotate(-28 350 175)"/></g>
   </svg>
   <div class="wrap">
-    <img class="brand" src="logo.png" alt="شعار تيسير للخدمات العامة">
+    <img class="brand" src="logo3d.png" alt="شعار تيسير للخدمات العامة">
     <div class="slogan">نُسهّل عليك.. ونختصر لك الطريق</div>
     <h1>حجوزاتك <em>في مكان واحد</em></h1>
     <p class="lead2">خيارات أكثر .. أسعار أفضل .. تجربة أسهل</p>
