@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تيسير للحجوزات</title>
+<meta name="claude:search" content="واجهة حجوزات عربية لشركة سياحة اسمها تيسير في إندونيسيا. يختار الزائر خدمة واحدة مثل الفندق أو الطيران أو السيارة أو التأشيرة ويعبئ تفاصيلها، أو يطلب رحلة كاملة بعدة خدمات، ثم يرسل الطلب من واتساب الخاص به. فيها نافذة محادثة تجيب عن الأسئلة الشائعة وتحوّل إلى موظف على واتساب. ألوان كحلي وذهبي، ونماذج بخطوات وأزرار اختيار كبيرة. تشبه نموذج حجز لوكالة سفر.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1424);--soft:light-dark(#f3f5f8,#0e1a2e);--card:light-dark(#ffffff,#14233b);--ink:light-dark(#0f1d33,#eef2f7);--mute:light-dark(#55627a,#a9b5c7);--line:light-dark(#dde3eb,#263958);--navy:#0f2340;--gold:#c9a24a;--gold2:light-dark(#9a7526,#e0bd6c);--sel:light-dark(#fbf5e6,#2a2614);--wa:#1f9d55;--err:#d23b2f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--soft);color:var(--ink);font:17px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2;margin:0}
+.wrap{max-width:940px;margin:auto;padding-inline:clamp(14px,4vw,32px)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 22px;border-radius:12px;border:0;font-weight:700;cursor:pointer;text-decoration:none}
+.gold{background:var(--gold);color:#1b1404}.ghost{background:transparent;border:2px solid var(--line);color:inherit}.wa{background:var(--wa);color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.num{direction:ltr;unicode-bidi:isolate;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.logo b{font-size:24px;font-weight:800;color:var(--gold)}.logo small{font-size:12px;opacity:.75;display:block;line-height:1}
+header .btn{margin-inline-start:auto;min-height:44px;padding:8px 16px}
+.band{background:var(--navy);color:#fff;padding:18px 0 120px}
+.band h1{font-size:clamp(30px,4.6vw,46px);font-weight:800}
+.band p{color:#c8d3e3;margin:8px 0 0;max-width:56ch}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="تيسير">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#c9a24a"/><path d="M10 13h20M20 13v16M14 29h12" stroke="#0f2340" stroke-width="3.4" stroke-linecap="round"/></svg>
+      <span><b>تيسير</b><small>TAYSEER</small></span>
+    </a>
+    <a class="btn wa" href="https://wa.me/6282124574088" target="_blank" rel="noopener">واتساب</a>
+  </div>
+</header>
+<div class="band"><div class="wrap">
+  <h1>احجز مع تيسير</h1>
+  <p>اختر خدمة واحدة، أو اطلب رحلة كاملة ونرتّب لك كل شيء.</p>
+</div></div>
+
+<style>
+main{margin-top:-96px;padding-bottom:56px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3.4vw,34px);box-shadow:0 10px 30px #0f23401f}
+.box h2{font-size:clamp(22px,3vw,28px);font-weight:800;margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);cursor:pointer;text-align:start;min-height:110px}
+.tile:hover{border-color:var(--gold)}
+.tile svg{width:30px;height:30px;color:var(--gold2)}
+.tile b{font-size:19px}.tile small{color:var(--mute);font-size:15px}
+.tile.big{grid-column:1/-1;background:var(--navy);color:#fff;border-color:var(--navy);flex-direction:row;align-items:center;gap:16px;min-height:96px}
+.tile.big small{color:#c8d3e3}.tile.big svg{width:40px;height:40px;color:var(--gold);flex:none}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);margin:20px 0 14px;font-weight:700}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.top span{color:var(--gold2);font-weight:700;font-size:15px}
+.link{background:none;border:0;color:var(--mute);cursor:pointer;min-height:44px;padding:0 4px;font-weight:700}
+.prog{display:flex;gap:6px;margin-bottom:22px}
+.prog i{flex:1;height:6px;border-radius:6px;background:var(--line)}.prog i.on{background:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.fld{display:flex;flex-direction:column;gap:8px}
+.fld.w{grid-column:1/-1}
+.lb{font-weight:700}.lb small{font-weight:400;color:var(--mute);margin-inline-start:6px}
+.fld input,.fld textarea{min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);width:100%}
+.fld textarea{min-height:96px;resize:vertical}
+.fld.bad input,.fld.bad .opts{border-color:var(--err);outline:0}
+.fld.bad .opts{border:2px solid var(--err);border-radius:14px;padding:4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:46px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.opt[aria-pressed=true]{border-color:var(--gold);background:var(--sel)}
+.count{display:flex;align-items:center;gap:12px}
+.count button{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:var(--bg);font-size:22px;cursor:pointer;line-height:1}
+.count output{min-width:30px;text-align:center;font-size:21px;font-weight:800}
+.sec{grid-column:1/-1;font-size:20px;font-weight:800;padding-top:10px;border-top:1px dashed var(--line);margin-top:4px}
+.err{color:var(--err);font-weight:700;min-height:1.6em;margin-top:14px}
+.foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
+.foot .btn{flex:1;max-width:280px}
+.done{text-align:center;padding-block:12px}
+.done svg{width:84px;height:84px}
+.done h2{margin-top:12px}
+.done p{color:var(--mute);max-width:46ch;margin:10px auto}
+.done .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+.msg{white-space:pre-wrap;text-align:start;background:var(--soft);border-radius:12px;padding:14px;font-size:15px;max-height:240px;overflow:auto;margin-top:20px}
+@media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}.foot .btn{max-width:none}}
+</style>
+<main class="wrap"><div class="box" id="app" aria-live="polite"></div></main>
+
+<style>
+footer{background:var(--navy);color:#c8d3e3;padding-block:30px;text-align:center}
+</style>
+<footer>تيسير للخدمات العامة · واتساب: <span class="num" style="color:#fff">+62 821-2457-4088</span></footer>
+<style>
+#chatbtn{position:fixed;inset-inline-start:auto;left:18px;bottom:18px;z-index:30;width:62px;height:62px;border-radius:50%;border:0;background:var(--gold);color:#1b1404;cursor:pointer;box-shadow:0 8px 24px #0f234055;display:grid;place-items:center}
+#chatbtn svg{width:30px;height:30px}
+#chat{position:fixed;left:18px;bottom:92px;z-index:30;width:min(380px,calc(100vw - 36px));height:min(560px,calc(100dvh - 120px));display:none;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 16px 40px #0f234055}
+#chat.open{display:flex}
+#chat .hd{background:var(--navy);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+#chat .hd b{display:block}#chat .hd small{color:#c8d3e3}
+#chat .hd button{margin-inline-start:auto;background:none;border:0;color:#fff;font-size:26px;width:44px;height:44px;cursor:pointer}
+#log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--soft)}
+.m{max-width:85%;padding:10px 14px;border-radius:16px;font-size:16px;white-space:pre-wrap}
+.m.bot{background:var(--card);border:1px solid var(--line);align-self:flex-start;border-start-start-radius:4px}
+.m.me{background:var(--navy);color:#fff;align-self:flex-end;border-start-end-radius:4px}
+.m a{display:inline-flex;margin-top:8px;min-height:40px;padding:6px 14px;border-radius:10px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;align-items:center}
+#quick{display:flex;gap:8px;overflow-x:auto;padding:10px 12px 0;background:var(--card)}
+#quick button{flex:none;min-height:40px;padding:6px 12px;border-radius:20px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+#chat form{display:flex;gap:8px;padding:10px 12px 12px;background:var(--card)}
+#chat input{flex:1;min-height:46px;padding:8px 14px;border-radius:23px;border:2px solid var(--line);background:var(--bg)}
+#chat form button{width:46px;height:46px;border-radius:50%;border:0;background:var(--gold);cursor:pointer;font-weight:800}
+@media(max-width:520px){#chat{left:10px;right:10px;width:auto;bottom:86px}}
+</style>
+<button type="button" id="chatbtn" aria-label="محادثة مع تيسير" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></button>
+<div id="chat" role="dialog" aria-label="محادثة تيسير">
+  <div class="hd"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#c9a24a"/><path d="M10 13h20M20 13v16M14 29h12" stroke="#0f2340" stroke-width="3.4" stroke-linecap="round"/></svg><span><b>مساعد تيسير</b><small>نرد عليك هنا أو على واتساب</small></span><button type="button" id="chatx" aria-label="إغلاق">×</button></div>
+  <div id="log"></div>
+  <div id="quick"></div>
+  <form id="chatf"><input id="chatin" placeholder="اكتب سؤالك…" autocomplete="off" aria-label="رسالتك"><button aria-label="إرسال">←</button></form>
+</div>
+
+<script>
+{
+const WA='6282124574088';
+const ic={
+ flight:'<path d="M3 14l8-2 4-8 2 1-2 7 5 1 1 2-6 1-3 5-2-1 1-4-8-1z"/>',
+ hotel:'<path d="M3 21V4h12v17M15 9h6v12M7 8h2M11 8h2M7 12h2M11 12h2M7 16h2M11 16h2M2 21h20"/>',
+ stay:'<path d="M3 11l9-7 9 7M5 10v11h14V10M10 21v-6h4v6"/>',
+ car:'<path d="M3 16v-4l2-5h14l2 5v4H3zM6 16v2M18 16v2M3 12h18M7 13.5h.01M17 13.5h.01"/>',
+ visa:'<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/><circle cx="12" cy="10" r="0"/>',
+ interp:'<path d="M4 5h10v8H8l-4 3zM14 9h6v8l-3-2h-3"/>',
+ pickup:'<path d="M12 2v6M8 8h8l2 12H6zM10 12h4"/>',
+ trip:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
+const RT='ذهاب وعودة';
+const SV=[
+ {id:'flight',n:'تذاكر طيران',d:'من أي مدينة إلى إندونيسيا وبالعكس',f:[
+  {k:'trip',l:'نوع الرحلة',t:'ch',o:[RT,'ذهاب فقط'],v:RT,w:1},
+  {k:'from',l:'من',t:'text',ph:'مثلًا: صنعاء، عدن، جدة',r:1},
+  {k:'to',l:'إلى',t:'text',ph:'مثلًا: جاكرتا، بالي',r:1},
+  {k:'dep',l:'تاريخ الذهاب',t:'date',r:1},
+  {k:'ret',l:'تاريخ العودة',t:'date',r:1,if:o=>o.trip===RT,after:'dep'},
+  {k:'ad',l:'البالغون (12 سنة فأكثر)',t:'cnt',v:1,min:1},
+  {k:'ch',l:'الأطفال (2 إلى 11 سنة)',t:'cnt',v:0},
+  {k:'inf',l:'الرضّع (أقل من سنتين)',t:'cnt',v:0},
+  {k:'cls',l:'الدرجة',t:'ch',o:['السياحية','السياحية المميزة','رجال الأعمال','الأولى'],v:'السياحية',w:1},
+  {k:'bag',l:'وزن الأمتعة لكل شخص',t:'ch',o:['20 كغ','23 كغ','30 كغ','40 كغ','حقيبتان (2×23 كغ)'],v:'30 كغ',w:1},
+  {k:'flex',l:'التواريخ',t:'ch',o:['ثابتة','مرنة ± 3 أيام'],v:'ثابتة'},
+  {k:'air',l:'شركة طيران مفضلة',t:'text',ph:'مثلًا: اليمنية، القطرية'}
+ ]},
+ {id:'hotel',n:'فندق',d:'اختر المدينة والتاريخ والنجوم',f:[
+  {k:'city',l:'المدينة',t:'text',ph:'مثلًا: بالي، جاكرتا، باندونغ',r:1},
+  {k:'area',l:'منطقة مفضلة',t:'text',ph:'مثلًا: قريب من البحر أو المول'},
+  {k:'in',l:'تاريخ الدخول',t:'date',r:1},
+  {k:'out',l:'تاريخ الخروج',t:'date',r:1,after:'in'},
+  {k:'stars',l:'عدد النجوم',t:'ch',o:['3 نجوم','4 نجوم','5 نجوم'],v:'4 نجوم',w:1},
+  {k:'rooms',l:'عدد الغرف',t:'cnt',v:1,min:1},
+  {k:'ad',l:'البالغون',t:'cnt',v:2,min:1},
+  {k:'ch',l:'الأطفال',t:'cnt',v:0},
+  {k:'room',l:'نوع الغرفة',t:'ch',o:['عادية','عائلية','جناح'],v:'عادية'},
+  {k:'meal',l:'الوجبات',t:'ch',o:['بدون','مع الإفطار','نصف إقامة'],v:'مع الإفطار',w:1},
+  {k:'budget',l:'الميزانية لليلة الواحدة',t:'text',ph:'مثلًا: 50 دولار',w:1}
+ ]},
+ {id:'stay',n:'شقة أو فيلا',d:'سكن خاص للعائلات والإقامة الطويلة',f:[
+  {k:'type',l:'نوع السكن',t:'ch',o:['شقة مفروشة','فيلا خاصة','منتجع'],v:'شقة مفروشة',w:1},
+  {k:'city',l:'المدينة',t:'text',ph:'مثلًا: بالي، بونشاك',r:1},
+  {k:'pool',l:'مسبح خاص',t:'ch',o:['ضروري','غير ضروري'],v:'غير ضروري'},
+  {k:'in',l:'من تاريخ',t:'date',r:1},
+  {k:'out',l:'إلى تاريخ',t:'date',r:1,after:'in'},
+  {k:'ppl',l:'عدد الأشخاص',t:'cnt',v:4,min:1},
+  {k:'bed',l:'عدد غرف النوم',t:'cnt',v:2,min:1}
+ ]},
+ {id:'car',n:'سيارة',d:'مع سائق أو بدون، بالأيام',f:[
+  {k:'drv',l:'السائق',t:'ch',o:['مع سائق','بدون سائق'],v:'مع سائق',w:1},
+  {k:'type',l:'نوع السيارة',t:'ch',o:['صغيرة (4 ركاب)','عائلية (7 ركاب)','فان هايس (12 إلى 15 راكب)','فاخرة'],v:'عائلية (7 ركاب)',w:1},
+  {k:'city',l:'المدينة',t:'text',ph:'مثلًا: جاكرتا، بالي',r:1},
+  {k:'start',l:'تاريخ البداية',t:'date',r:1},
+  {k:'days',l:'عدد الأيام',t:'cnt',v:3,min:1},
+  {k:'ppl',l:'عدد الركاب',t:'cnt',v:4,min:1}
+ ]},
+ {id:'visa',n:'تأشيرة',d:'سياحية لإندونيسيا أو تأشيرة عبور',f:[
+  {k:'kind',l:'نوع التأشيرة',t:'ch',o:['سياحية لإندونيسيا','تأشيرة عبور (ترانزيت)'],v:'سياحية لإندونيسيا',w:1},
+  {k:'via',l:'دولة العبور',t:'text',ph:'مثلًا: مصر، عُمان',r:1,if:o=>o.kind!=='سياحية لإندونيسيا'},
+  {k:'nat',l:'الجنسية',t:'text',ph:'مثلًا: يمني',r:1},
+  {k:'date',l:'تاريخ السفر المتوقع',t:'date',r:1},
+  {k:'ppl',l:'عدد الأشخاص',t:'cnt',v:1,min:1}
+ ]},
+ {id:'interp',n:'مترجم',d:'مترجم عربي يرافقك',f:[
+  {k:'city',l:'المدينة',t:'text',ph:'مثلًا: جاكرتا',r:1},
+  {k:'date',l:'تاريخ البداية',t:'date',r:1},
+  {k:'days',l:'عدد الأيام',t:'cnt',v:1,min:1},
+  {k:'why',l:'الغرض',t:'ch',o:['سياحة','أعمال وزيارة مصانع','علاج','أخرى'],v:'سياحة',w:1}
+ ]},
+ {id:'pickup',n:'استقبال من المطار',d:'سائق ينتظرك عند الوصول',f:[
+  {k:'ap',l:'المطار',t:'text',ph:'مثلًا: مطار جاكرتا، مطار بالي',r:1},
+  {k:'fno',l:'رقم الرحلة',t:'text',ph:'مثلًا: QR 956'},
+  {k:'date',l:'تاريخ الوصول',t:'date',r:1},
+  {k:'time',l:'وقت الوصول',t:'time',r:1},
+  {k:'ppl',l:'عدد الأشخاص',t:'cnt',v:2,min:1},
+  {k:'bags',l:'عدد الحقائب',t:'cnt',v:2},
+  {k:'dest',l:'الوجهة بعد المطار',t:'text',ph:'اسم الفندق أو المنطقة',w:1}
+ ]}
+];
+const TRIP={id:'trip',n:'رحلة كاملة',f:[
+ {k:'type',l:'نوع الرحلة',t:'ch',o:['عائلة','أصدقاء','شهر عسل','رحلة عمل'],v:'عائلة',w:1},
+ {k:'ad',l:'البالغون',t:'cnt',v:2,min:1},
+ {k:'ch',l:'الأطفال',t:'cnt',v:0},
+ {k:'cities',l:'المدن',t:'mc',o:['بالي','جاكرتا','بونشاك','باندونغ','لومبوك','يوغياكارتا','اقترحوا لي'],r:1,w:1},
+ {k:'arr',l:'تاريخ الوصول',t:'date',r:1},
+ {k:'days',l:'عدد الأيام',t:'cnt',v:7,min:1},
+ {k:'svcs',l:'الخدمات التي تحتاجها',t:'mc',o:SV.map(s=>s.n),r:1,w:1}
+]};
+const ME={id:'me',n:'بياناتك',f:[
+ {k:'name',l:'الاسم',t:'text',r:1},
+ {k:'phone',l:'رقم واتساب الخاص بك',t:'tel',ph:'مع رمز الدولة، مثلًا +967',r:1},
+ {k:'country',l:'الدولة',t:'text'},
+ {k:'notes',l:'ملاحظات أو طلبات خاصة',t:'ta',ph:'اكتب أي شيء تريد أن نعرفه',w:1}
+]};
+const ALL=Object.fromEntries([...SV,TRIP,ME].map(s=>[s.id,s]));
+
+const S={mode:'',svc:'',step:0,v:{},sent:false};
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const V=id=>S.v[id]||(S.v[id]={});
+function init(id){const o=V(id);for(const f of ALL[id].f)if(o[f.k]===undefined)o[f.k]=f.t==='mc'?[]:(f.v??'')}
+const vis=(id,f)=>!f.if||f.if(V(id));
+const chosen=()=>SV.filter(s=>(V('trip').svcs||[]).includes(s.n)).map(s=>s.id);
+const flow=()=>S.mode==='trip'?['trip',...chosen(),'me']:[S.svc,'me'];
+
+function field(id,f){
+ const v=V(id)[f.k],idf=id+'-'+f.k,lb=`${esc(f.l)}${f.r?'':'<small>اختياري</small>'}`;
+ let h;
+ if(f.t==='ch'||f.t==='mc')h=`<div class="lb">${lb}</div><div class="opts">${f.o.map(o=>`<button type="button" class="opt" data-s="${id}" data-k="${f.k}" data-v="${esc(o)}" aria-pressed="${f.t==='mc'?v.includes(o):v===o}">${esc(o)}</button>`).join('')}</div>`;
+ else if(f.t==='cnt')h=`<div class="lb" id="l-${idf}">${esc(f.l)}</div><div class="count"><button type="button" data-s="${id}" data-k="${f.k}" data-d="-1" aria-label="إنقاص">−</button><output aria-labelledby="l-${idf}">${v}</output><button type="button" data-s="${id}" data-k="${f.k}" data-d="1" aria-label="زيادة">+</button></div>`;
+ else if(f.t==='ta')h=`<label class="lb" for="${idf}">${lb}</label><textarea id="${idf}" data-s="${id}" data-k="${f.k}" placeholder="${esc(f.ph||'')}">${esc(v)}</textarea>`;
+ else h=`<label class="lb" for="${idf}">${lb}</label><input id="${idf}" data-s="${id}" data-k="${f.k}" type="${f.t}" value="${esc(v)}" placeholder="${esc(f.ph||'')}"${f.t==='date'?` min="${today()}"`:''}${f.t==='tel'?' dir="ltr" inputmode="tel"':''}>`;
+ return `<div class="fld${f.w||f.t==='ch'||f.t==='mc'?' w':''}" data-f="${idf}">${h}</div>`;
+}
+
+const app=document.getElementById('app');
+function home(){
+ app.innerHTML=`<h2>ماذا تحتاج؟</h2><p class="sub">اختر خدمة واحدة وعبّئ تفاصيلها، أو اطلب رحلة كاملة بعدة خدمات.</p>
+ <div class="tiles"><button type="button" class="tile big" data-go="trip">${svg('trip')}<span><b>رحلة كاملة</b><br><small>طيران وسكن وسيارة وتأشيرة… نرتّب لك كل شيء في طلب واحد</small></span></button></div>
+ <div class="or">أو خدمة واحدة</div>
+ <div class="tiles">${SV.map(s=>`<button type="button" class="tile" data-go="${s.id}">${svg(s.id)}<b>${s.n}</b><small>${s.d}</small></button>`).join('')}</div>`;
+}
+function draw(){
+ if(!S.mode)return home();
+ if(S.sent)return done();
+ const fl=flow(),id=fl[S.step],sv=ALL[id];init(id);
+ const title=id==='me'?'بياناتك للتواصل':id==='trip'?'معلومات الرحلة':sv.n;
+ const sub=id==='me'?'سنتواصل معك على رقم واتساب هذا.':id==='trip'?'أخبرنا عن رحلتك واختر الخدمات التي تريدها.':S.mode==='trip'?'عدّل التفاصيل إن احتجت، عبّأنا لك بعضها من معلومات الرحلة.':sv.d;
+ const last=S.step===fl.length-1;
+ app.innerHTML=`<div class="top"><span>${S.mode==='trip'?'رحلة كاملة':'خدمة: '+ALL[S.svc].n} · الخطوة ${S.step+1} من ${fl.length}</span><button type="button" class="link" id="home">إلغاء</button></div>
+ <div class="prog">${fl.map((_,i)=>`<i class="${i<=S.step?'on':''}"></i>`).join('')}</div>
+ <h2>${title}</h2><p class="sub">${sub}</p>
+ <div class="grid">${sv.f.filter(f=>vis(id,f)).map(f=>field(id,f)).join('')}</div>
+ <div class="err" id="err"></div>
+ <div class="foot"><button type="button" class="btn ghost" id="back">رجوع</button>${last?`<a class="btn wa" id="send" href="#" target="_blank" rel="noopener">تم، أرسل الطلب</a>`:'<button type="button" class="btn gold" id="next">التالي</button>'}</div>`;
+ if(last)link();
+}
+function done(){
+ const m=msg(),p=V('me').phone;
+ app.innerHTML=`<div class="done"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#1f9d55"/><path d="M25 43l11 11 23-24" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <h2>تم تجهيز طلبك</h2>
+ <p>انتظر، سيتواصل معك فريق تيسير عبر واتساب على رقمك <span class="num">${esc(p)}</span> في أقرب وقت.</p>
+ <p><b>مهم:</b> تأكد أنك ضغطت زر الإرسال داخل واتساب حتى يصلنا الطلب. إذا لم يُرسَل، اضغط "إرسال مرة أخرى".</p>
+ <div class="acts"><a class="btn wa" href="${wa(m)}" target="_blank" rel="noopener">إرسال مرة أخرى عبر واتساب</a><button type="button" class="btn ghost" id="copy">نسخ الطلب</button><button type="button" class="btn gold" id="new">طلب جديد</button></div>
+ <div class="msg">${esc(m)}</div></div>`;
+}
+const show=(id,f)=>{const v=V(id)[f.k];return Array.isArray(v)?v.join('، '):v};
+function block(id){
+ const sv=ALL[id];return ['【'+(id==='me'?'بيانات العميل':sv.n)+'】',...sv.f.filter(f=>vis(id,f)&&show(id,f)!==''&&show(id,f)!==undefined).map(f=>'• '+f.l+': '+show(id,f))].join('\n');
+}
+function msg(){
+ const fl=flow();
+ return ['السلام عليكم، طلب حجز جديد من موقع تيسير'+(S.mode==='trip'?' (رحلة كاملة)':''),'',...fl.map(block).join('\n\n').split('\n')].join('\n');
+}
+const wa=m=>`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+function link(){const a=document.getElementById('send');if(a)a.href=wa(msg())}
+
+function check(id){
+ const o=V(id),bad=[];
+ for(const f of ALL[id].f){if(!vis(id,f))continue;const v=o[f.k];
+  if(f.r&&(Array.isArray(v)?!v.length:!String(v).trim()))bad.push([f,'عبّئ الحقول المطلوبة المحددة بالأحمر.']);
+  else if(f.after&&v&&o[f.after]&&v<=o[f.after])bad.push([f,'تاريخ "'+f.l+'" يجب أن يكون بعد "'+ALL[id].f.find(x=>x.k===f.after).l+'".']);
+  else if(f.t==='tel'&&v&&String(v).replace(/\D/g,'').length<8)bad.push([f,'اكتب رقم واتساب صحيحًا مع رمز الدولة.']);
+ }
+ app.querySelectorAll('.fld.bad').forEach(e=>e.classList.remove('bad'));
+ bad.forEach(([f])=>app.querySelector(`[data-f="${id}-${f.k}"]`)?.classList.add('bad'));
+ document.getElementById('err').textContent=bad[0]?.[1]||'';
+ if(bad[0])app.querySelector('.fld.bad')?.scrollIntoView({block:'center'});
+ return !bad.length;
+}
+function prefill(){
+ const t=V('trip'),cities=t.cities.join('، '),end=t.arr?addDays(t.arr,t.days):'',ppl=t.ad+t.ch;
+ const set=(id,k,v)=>{init(id);const o=V(id);if(v!==''&&(o[k]===''||o[k]===undefined||o._auto?.[k]))(o._auto??={})[k]=1,o[k]=v};
+ set('flight','to',cities==='اقترحوا لي'?'إندونيسيا':cities);set('flight','dep',t.arr);set('flight','ret',end);set('flight','ad',t.ad);set('flight','ch',t.ch);
+ set('hotel','city',cities);set('hotel','in',t.arr);set('hotel','out',end);set('hotel','ad',t.ad);set('hotel','ch',t.ch);
+ set('stay','city',cities);set('stay','in',t.arr);set('stay','out',end);set('stay','ppl',ppl);
+ set('car','city',cities);set('car','start',t.arr);set('car','days',t.days);set('car','ppl',ppl);
+ set('visa','date',t.arr);set('visa','ppl',ppl);
+ set('interp','city',cities);set('interp','date',t.arr);set('interp','days',t.days);
+ set('pickup','date',t.arr);set('pickup','ppl',ppl);
+}
+const top=()=>app.scrollIntoView({block:'start'});
+
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button,a');if(!b)return;
+ if(b.dataset.go){const g=b.dataset.go;Object.assign(S,{mode:g==='trip'?'trip':'single',svc:g==='trip'?'':g,step:0,sent:false});draw();top();return}
+ if(b.id==='home'||b.id==='new'){if(b.id==='new')S.v={};Object.assign(S,{mode:'',step:0,sent:false});draw();top();return}
+ if(b.id==='back'){if(S.step===0)S.mode='';else S.step--;draw();top();return}
+ if(b.id==='next'){const id=flow()[S.step];if(!check(id))return;if(id==='trip')prefill();S.step++;draw();top();return}
+ if(b.id==='send'){if(!check('me')){e.preventDefault();return}link();setTimeout(()=>{S.sent=true;draw();top()},300);return}
+ if(b.id==='copy'){navigator.clipboard?.writeText(msg()).then(()=>{b.textContent='تم النسخ'},()=>{b.textContent='انسخ النص من الأسفل'});return}
+ const {s,k}=b.dataset;if(!s)return;const f=ALL[s].f.find(x=>x.k===k),o=V(s);
+ if(o._auto)delete o._auto[k];
+ if(b.dataset.d){o[k]=Math.min(99,Math.max(f.min??0,(+o[k]||0)+ +b.dataset.d))}
+ else if(f.t==='mc'){const v=b.dataset.v;o[k]=o[k].includes(v)?o[k].filter(x=>x!==v):[...o[k],v];if(v==='اقترحوا لي'&&o[k].includes(v))o[k]=[v];else if(v!=='اقترحوا لي')o[k]=o[k].filter(x=>x!=='اقترحوا لي')}
+ else o[k]=b.dataset.v;
+ draw();
+});
+app.addEventListener('input',e=>{const {s,k}=e.target.dataset;if(!s)return;V(s)[k]=e.target.value;if(V(s)._auto)delete V(s)._auto[k];e.target.closest('.fld')?.classList.remove('bad');link()});
+
+// ---- chat ----
+const KB=[
+ [['ملزم','الغاء','إلغاء'],'الطلب غير ملزم. نرسل لك العرض والسعر أولًا، ولا نحجز شيئًا قبل موافقتك.'],
+ [['دفع','ادفع','تحويل'],'نتفق معك على طريقة الدفع بعد أن توافق على العرض، وكل التفاصيل تصلك مكتوبة.'],
+ [['تأشير','فيزا','ترانزيت','عبور'],'نعم، نساعدك في تأشيرة إندونيسيا السياحية وتأشيرات العبور. اختر خدمة "تأشيرة" من الصفحة وأخبرنا بجنسيتك.'],
+ [['سعر','بكم','كم','تكلفة','اسعار','أسعار'],'السعر يعتمد على الموسم والفندق وعدد الأيام. أرسل طلبك من الصفحة ونرسل لك السعر النهائي بالتفصيل.'],
+ [['مدينة','وين','أين','اقترح','انصح'],'بالي للشواطئ، وبونشاك للجبال والجو البارد، وباندونغ للتسوق، ولومبوك للهدوء. ولو حاب، اختر "اقترحوا لي" في الرحلة الكاملة ونرتّب لك برنامجًا.'],
+ [['احجز','أحجز','حجز'],'تقدر تحجز من الصفحة مباشرة: اختر "رحلة كاملة" أو خدمة واحدة، عبّئ التفاصيل، ثم اضغط "تم، أرسل الطلب" ويصلنا طلبك على واتساب.']
+];
+const QUICK=['كيف أحجز؟','هل الطلب ملزم؟','كيف يتم الدفع؟','هل تساعدون في التأشيرة؟','تحدث مع موظف'];
+const C={open:false,log:[{b:1,t:'السلام عليكم، أهلًا بك في تيسير\nكيف نقدر نساعدك؟ اختر سؤالًا أو اكتب سؤالك.'}]};
+const log=document.getElementById('log'),chat=document.getElementById('chat'),cb=document.getElementById('chatbtn');
+function drawChat(){
+ chat.classList.toggle('open',C.open);cb.setAttribute('aria-expanded',C.open);
+ log.innerHTML=C.log.map(x=>`<div class="m ${x.b?'bot':'me'}">${esc(x.t)}${x.wa?`<br><a href="${wa(x.wa)}" target="_blank" rel="noopener">أكمل مع موظف على واتساب</a>`:''}</div>`).join('');
+ log.scrollTop=log.scrollHeight;
+}
+document.getElementById('quick').innerHTML=QUICK.map(q=>`<button type="button">${q}</button>`).join('');
+function ask(q){
+ q=q.trim();if(!q)return;C.log.push({t:q});
+ if(q==='تحدث مع موظف')C.log.push({b:1,t:'أكيد، اضغط الزر وسيرد عليك أحد فريق تيسير على واتساب.',wa:'السلام عليكم، أريد التحدث مع موظف من تيسير.'});
+ else{const hit=KB.find(([ks])=>ks.some(k=>q.includes(k)));
+  C.log.push(hit?{b:1,t:hit[1]}:{b:1,t:'سؤال جميل، سيجيبك أحد فريق تيسير مباشرة. اضغط الزر لإرسال سؤالك على واتساب.',wa:'السلام عليكم، عندي سؤال: '+q});}
+ drawChat();
+}
+cb.addEventListener('click',()=>{C.open=!C.open;drawChat();if(C.open)document.getElementById('chatin').focus()});
+document.getElementById('chatx').addEventListener('click',()=>{C.open=false;drawChat()});
+document.getElementById('quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
+document.getElementById('chatf').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('chatin');ask(i.value);i.value=''});
+drawChat();
+
+const h=window.claude?.hot;
+h?.snapshot?.(()=>({...S,chat:C.log}));
+const start=d=>{if(d&&d.v){const {chat:cl,...r}=d;Object.assign(S,r);if(cl)C.log=cl;drawChat()}draw()};
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>
