@@ -147,6 +147,31 @@ main{margin-top:28px;padding-bottom:56px;position:relative;z-index:2}
 .note{margin:16px 0 0;text-align:center;color:var(--mute);font-size:15px}
 @media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.steps div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;text-align:start;align-items:center}.steps b{margin:0;grid-row:span 2}}
 </style>
+<style>
+.guide{max-width:960px;margin:0 auto 40px;padding-inline:clamp(14px,4vw,32px)}
+.guide .gbox{display:flex;align-items:center;gap:22px;background:#0f2340;color:#fff;border:2px solid #c9a24a;border-radius:8px 28px 8px 28px;padding:24px clamp(18px,3vw,30px);box-shadow:0 12px 30px #0f234033}
+.guide .gic{flex:none;width:76px;height:76px;border-radius:18px;background:#c9a24a;display:grid;place-items:center}
+.guide h2{font-size:clamp(20px,2.6vw,26px);font-weight:800;margin:0 0 6px;color:#fff}
+.guide p{margin:0 0 14px;color:#c8d3e3;font-size:15px;line-height:1.7}
+.guide .gacts{display:flex;flex-wrap:wrap;gap:10px}
+.guide .btn.gl{background:#c9a24a;color:#1b1404}
+.guide .btn.go{background:transparent;color:#e6c56f;border:2px solid #c9a24a}
+@media(max-width:600px){.guide .gbox{flex-direction:column;text-align:center}.guide .gacts{justify-content:center}}
+</style>
+<section class="guide" id="guide" aria-labelledby="guide-t">
+  <div class="gbox">
+    <div class="gic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0f2340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/></svg></div>
+    <div>
+      <h2 id="guide-t">دليل تيسير المجاني لإندونيسيا</h2>
+      <p>أكثر من 30 صفحة: جاكرتا وبونشاك وباندونق وبالي وغيرها، والمطاعم العربية والمساجد والسكن مع موقع كل مكان على الخريطة، وكيف تطلع من المطار، وأهم التطبيقات ونصائح الطرق.</p>
+      <div class="gacts">
+        <a class="btn gl" href="/tayseer-guide.pdf" target="_blank" rel="noopener">افتح الدليل</a>
+        <a class="btn go" href="/tayseer-guide.pdf" download="دليل تيسير - إندونيسيا.pdf">تحميل PDF</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="how" aria-labelledby="how-t">
   <h2 id="how-t">كيف نعمل؟</h2>
   <div class="steps">
